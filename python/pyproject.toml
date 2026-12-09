@@ -1,0 +1,93 @@
+[project]
+name = "votetracker"
+version = "0.1.0"
+description = "Official Python SDK for the VoteTracker API and webhook forwarding"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Hydra Bot" }]
+requires-python = ">=3.11"
+keywords = ["votetracker", "top.gg", "discord", "bot", "votes", "giveaways", "purchases", "webhooks"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
+]
+dependencies = ["httpx2>=2.13,<3"]
+
+[project.urls]
+Homepage = "https://developer.votetracker.bot"
+Documentation = "https://developer.votetracker.bot/docs"
+Repository = "https://github.com/votetracker-bot/sdks"
+Changelog = "https://github.com/votetracker-bot/sdks/blob/master/python/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "aiohttp>=3.14",
+    "datamodel-code-generator[ruff]==0.109.0",
+    "fastapi>=0.165",
+    "flask>=3.1",
+    "mypy>=2.4",
+    "pyright>=1.1.414",
+    "pytest>=9.2",
+    "pytest-asyncio>=1.5",
+    "ruff>=0.17.6",
+    "starlette>=1.10",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.datamodel-codegen]
+input = "../spec/openapi.json"
+input-file-type = "openapi"
+output = "src/votetracker/_generated/models.py"
+output-model-type = "typing.TypedDict"
+target-python-version = "3.11"
+strict-nullable = true
+enum-field-as-literal = "all"
+use-schema-description = true
+use-field-description = true
+disable-timestamp = true
+formatters = ["ruff-format", "ruff-check"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["src/votetracker/_generated"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF", "PT", "PL", "S", "ASYNC", "PERF", "RET", "PIE", "SLF"]
+ignore = ["PLR0913", "PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "PLR0917"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests", "examples"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+include = ["src", "tests", "examples"]
+pythonVersion = "3.11"
+# Only "pyright: ignore" counts, so the expected errors in tests/typing are checked by both tools.
+enableTypeIgnoreComments = false
+reportUnnecessaryTypeIgnoreComment = true
+
+[[tool.pyright.executionEnvironments]]
+root = "tests"
+reportPrivateUsage = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
