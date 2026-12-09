@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0](https://github.com/votetracker-bot/sdks/compare/ts-v0.2.0...ts-v0.3.0) (2026-12-09)
+
+
+### Features
+
+* **ts:** sync api spec ([#23](https://github.com/votetracker-bot/sdks/issues/23)) ([391bc71](https://github.com/votetracker-bot/sdks/commit/391bc714c1784f0dc4c00d8a671c3375bf3faece))
+
+
+### Bug Fixes
+
+* **ts:** optional purchase webhook fields ([#24](https://github.com/votetracker-bot/sdks/issues/24)) ([3a4e05b](https://github.com/votetracker-bot/sdks/commit/3a4e05b0e1f246957c76eea7fd88f30b2a859e83))
+
 ## [0.2.0](https://github.com/votetracker-bot/sdks/compare/ts-v0.1.0...ts-v0.2.0) (2026-08-14)
 
 
