@@ -19,6 +19,7 @@ jobs:
       pull-requests: write
     outputs:
       ts-release: ${{ steps.rp.outputs['typescript--release_created'] }}
+      py-release: ${{ steps.rp.outputs['python--release_created'] }}
     steps:
       - uses: googleapis/release-please-action@v5
         id: rp
@@ -51,3 +52,23 @@ jobs:
       - run: npm install -g npm@latest
       - run: pnpm install --frozen-lockfile
       - run: npm publish
+
+  publish-py:
+    needs: release-please
+    if: needs.release-please.outputs.py-release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist
