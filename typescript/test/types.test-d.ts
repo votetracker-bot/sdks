@@ -66,7 +66,9 @@ describe('webhook union', () => {
       }
       if (isKnownEvent(event) && event.eventType === 'PURCHASE_CREATED') {
         expectTypeOf(event).toEqualTypeOf<PurchaseCreatedEvent>()
-        expectTypeOf(event.data.item.externalConfig).toEqualTypeOf<Record<string, unknown> | null>()
+        expectTypeOf(event.data.item.externalConfig).toEqualTypeOf<
+          Record<string, unknown> | null | undefined
+        >()
       }
     }
     expectTypeOf(handle).toBeFunction()

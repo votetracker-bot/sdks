@@ -146,15 +146,16 @@ export interface PurchaseCreatedEvent {
       publicId: string
       name: string
       kind: string
-      /** Developer-defined fulfillment config, echoed verbatim. Null when none was set. */
-      externalConfig: Record<string, unknown> | null
+      /** Developer-defined fulfillment config, echoed verbatim. Absent when none was set. */
+      externalConfig?: Record<string, unknown> | null
     }
     buyer: { userPlatformId: string }
     pricePaid: number
-    currency: { name: string; emoji: string | null }
+    currency: { name: string; emoji?: string | null }
     guildId: string
     requiresFulfillment: boolean
-    fulfillDeadlineAt: string | null
+    /** When the automatic refund runs. Present only on purchases that require fulfillment. */
+    fulfillDeadlineAt?: string | null
     purchasedAt: string
   }
 }
