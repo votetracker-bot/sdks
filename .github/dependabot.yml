@@ -12,3 +12,10 @@ updates:
       # @types/node stays on the lowest Node major the SDK supports
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+  - package-ecosystem: uv
+    directory: /python
+    schedule:
+      interval: weekly
+    groups:
+      dev:
+        dependency-type: development
