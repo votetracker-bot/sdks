@@ -334,7 +334,7 @@ export interface components {
     schemas: {
         /** @description Discord announcement message built from components. */
         ComponentMessage: {
-            components?: (components["schemas"]["MessageContainerComponent"] | components["schemas"]["MessageContainerSeparatorItem"] | components["schemas"]["MessageContainerTextItem"] | components["schemas"]["MessageMediaGalleryComponent"] | components["schemas"]["MessageSectionComponent"])[];
+            components?: (components["schemas"]["MessageActionRowComponent"] | components["schemas"]["MessageContainerComponent"] | components["schemas"]["MessageMediaGalleryComponent"] | components["schemas"]["MessageSectionComponent"] | components["schemas"]["MessageContainerSeparatorItem"] | components["schemas"]["MessageContainerTextItem"])[];
         };
         /** @description Per-role entry multipliers. Premium. */
         EventRoleEntryMultiplier: {
@@ -407,47 +407,84 @@ export interface components {
         };
         /** @description Opaque JSON value, object or array. */
         JsonElement: unknown;
-        MessageActionRowComponent: components["schemas"]["MessageContainerItem"] & {
+        MessageActionRowComponent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "ACTION_ROW";
             buttons?: components["schemas"]["MessageLinkButton"][];
         };
-        MessageContainerComponent: components["schemas"]["MessageTopLevelComponent"] & {
+        MessageContainerComponent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "CONTAINER";
             /** Format: int32 */
             accent_color?: number;
             spoiler?: boolean;
-            items?: (components["schemas"]["MessageActionRowComponent"] | components["schemas"]["MessageContainerSeparatorItem"] | components["schemas"]["MessageContainerTextItem"] | components["schemas"]["MessageMediaGalleryComponent"] | components["schemas"]["MessageSectionComponent"])[];
+            items?: (components["schemas"]["MessageActionRowComponent"] | components["schemas"]["MessageMediaGalleryComponent"] | components["schemas"]["MessageSectionComponent"] | components["schemas"]["MessageContainerSeparatorItem"] | components["schemas"]["MessageContainerTextItem"])[];
         };
-        MessageContainerItem: Record<string, never>;
-        MessageContainerSeparatorItem: components["schemas"]["MessageTopLevelComponent"] & {
+        MessageContainerSeparatorItem: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "SEPARATOR";
             /** @enum {string} */
             spacing?: "SMALL" | "LARGE";
             divider?: boolean;
         };
-        MessageContainerTextItem: components["schemas"]["MessageTopLevelComponent"] & {
-            content?: string;
+        MessageContainerTextItem: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "TEXT";
+            content: string;
         };
-        MessageLinkButton: components["schemas"]["MessageSectionAccessory"] & {
-            label?: string;
-            url?: string;
+        MessageLinkButton: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "LINK";
+            label: string;
+            url: string;
         };
-        MessageMediaGalleryComponent: components["schemas"]["MessageTopLevelComponent"] & {
+        MessageMediaGalleryComponent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "MEDIA_GALLERY";
             items?: components["schemas"]["MessageMediaGalleryItem"][];
         };
         MessageMediaGalleryItem: {
-            url?: string;
+            url: string;
             description?: string;
             spoiler?: boolean;
         };
-        MessageSectionAccessory: Record<string, never>;
-        MessageSectionComponent: components["schemas"]["MessageTopLevelComponent"] & {
+        MessageSectionComponent: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "SECTION";
             texts?: string[];
-            accessory?: components["schemas"]["MessageLinkButton"] | components["schemas"]["MessageThumbnailAccessory"];
+            accessory: components["schemas"]["MessageLinkButton"] | components["schemas"]["MessageThumbnailAccessory"];
         };
-        MessageThumbnailAccessory: components["schemas"]["MessageSectionAccessory"] & {
-            url?: string;
+        MessageThumbnailAccessory: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "THUMBNAIL";
+            url: string;
             description?: string;
             spoiler?: boolean;
         };
-        MessageTopLevelComponent: Record<string, never>;
         IntegrationEventView: {
             /** @example 93b86dffbcac4ec6bd9d98fbedc8873e */
             event_id: string;

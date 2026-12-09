@@ -4757,21 +4757,35 @@
                     "components": {
                         "type": "array",
                         "items": {
+                            "discriminator": {
+                                "propertyName": "type",
+                                "mapping": {
+                                    "ACTION_ROW": "#/components/schemas/MessageActionRowComponent",
+                                    "CONTAINER": "#/components/schemas/MessageContainerComponent",
+                                    "MEDIA_GALLERY": "#/components/schemas/MessageMediaGalleryComponent",
+                                    "SECTION": "#/components/schemas/MessageSectionComponent",
+                                    "SEPARATOR": "#/components/schemas/MessageContainerSeparatorItem",
+                                    "TEXT": "#/components/schemas/MessageContainerTextItem"
+                                }
+                            },
                             "oneOf": [
                                 {
+                                    "$ref": "#/components/schemas/MessageActionRowComponent"
+                                },
+                                {
                                     "$ref": "#/components/schemas/MessageContainerComponent"
-                                },
-                                {
-                                    "$ref": "#/components/schemas/MessageContainerSeparatorItem"
-                                },
-                                {
-                                    "$ref": "#/components/schemas/MessageContainerTextItem"
                                 },
                                 {
                                     "$ref": "#/components/schemas/MessageMediaGalleryComponent"
                                 },
                                 {
                                     "$ref": "#/components/schemas/MessageSectionComponent"
+                                },
+                                {
+                                    "$ref": "#/components/schemas/MessageContainerSeparatorItem"
+                                },
+                                {
+                                    "$ref": "#/components/schemas/MessageContainerTextItem"
                                 }
                             ]
                         }
@@ -4925,151 +4939,182 @@
                 "description": "Opaque JSON value, object or array."
             },
             "MessageActionRowComponent": {
+                "required": [
+                    "type"
+                ],
                 "type": "object",
-                "allOf": [
-                    {
-                        "$ref": "#/components/schemas/MessageContainerItem"
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "example": "ACTION_ROW",
+                        "enum": [
+                            "ACTION_ROW"
+                        ]
                     },
-                    {
-                        "type": "object",
-                        "properties": {
-                            "buttons": {
-                                "type": "array",
-                                "items": {
-                                    "oneOf": [
-                                        {
-                                            "$ref": "#/components/schemas/MessageLinkButton"
-                                        }
-                                    ]
+                    "buttons": {
+                        "type": "array",
+                        "items": {
+                            "discriminator": {
+                                "propertyName": "type",
+                                "mapping": {
+                                    "LINK": "#/components/schemas/MessageLinkButton"
                                 }
-                            }
+                            },
+                            "oneOf": [
+                                {
+                                    "$ref": "#/components/schemas/MessageLinkButton"
+                                }
+                            ]
                         }
                     }
-                ]
+                }
             },
             "MessageContainerComponent": {
+                "required": [
+                    "type"
+                ],
                 "type": "object",
-                "allOf": [
-                    {
-                        "$ref": "#/components/schemas/MessageTopLevelComponent"
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "example": "CONTAINER",
+                        "enum": [
+                            "CONTAINER"
+                        ]
                     },
-                    {
-                        "type": "object",
-                        "properties": {
-                            "accent_color": {
-                                "type": "integer",
-                                "format": "int32"
-                            },
-                            "spoiler": {
-                                "type": "boolean"
-                            },
-                            "items": {
-                                "type": "array",
-                                "items": {
-                                    "oneOf": [
-                                        {
-                                            "$ref": "#/components/schemas/MessageActionRowComponent"
-                                        },
-                                        {
-                                            "$ref": "#/components/schemas/MessageContainerSeparatorItem"
-                                        },
-                                        {
-                                            "$ref": "#/components/schemas/MessageContainerTextItem"
-                                        },
-                                        {
-                                            "$ref": "#/components/schemas/MessageMediaGalleryComponent"
-                                        },
-                                        {
-                                            "$ref": "#/components/schemas/MessageSectionComponent"
-                                        }
-                                    ]
+                    "accent_color": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "spoiler": {
+                        "type": "boolean"
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "discriminator": {
+                                "propertyName": "type",
+                                "mapping": {
+                                    "ACTION_ROW": "#/components/schemas/MessageActionRowComponent",
+                                    "MEDIA_GALLERY": "#/components/schemas/MessageMediaGalleryComponent",
+                                    "SECTION": "#/components/schemas/MessageSectionComponent",
+                                    "SEPARATOR": "#/components/schemas/MessageContainerSeparatorItem",
+                                    "TEXT": "#/components/schemas/MessageContainerTextItem"
                                 }
-                            }
+                            },
+                            "oneOf": [
+                                {
+                                    "$ref": "#/components/schemas/MessageActionRowComponent"
+                                },
+                                {
+                                    "$ref": "#/components/schemas/MessageMediaGalleryComponent"
+                                },
+                                {
+                                    "$ref": "#/components/schemas/MessageSectionComponent"
+                                },
+                                {
+                                    "$ref": "#/components/schemas/MessageContainerSeparatorItem"
+                                },
+                                {
+                                    "$ref": "#/components/schemas/MessageContainerTextItem"
+                                }
+                            ]
                         }
                     }
-                ]
-            },
-            "MessageContainerItem": {
-                "type": "object"
+                }
             },
             "MessageContainerSeparatorItem": {
+                "required": [
+                    "type"
+                ],
                 "type": "object",
-                "allOf": [
-                    {
-                        "$ref": "#/components/schemas/MessageTopLevelComponent"
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "example": "SEPARATOR",
+                        "enum": [
+                            "SEPARATOR"
+                        ]
                     },
-                    {
-                        "type": "object",
-                        "properties": {
-                            "spacing": {
-                                "type": "string",
-                                "enum": [
-                                    "SMALL",
-                                    "LARGE"
-                                ]
-                            },
-                            "divider": {
-                                "type": "boolean"
-                            }
-                        }
+                    "spacing": {
+                        "type": "string",
+                        "enum": [
+                            "SMALL",
+                            "LARGE"
+                        ]
+                    },
+                    "divider": {
+                        "type": "boolean"
                     }
-                ]
+                }
             },
             "MessageContainerTextItem": {
+                "required": [
+                    "content",
+                    "type"
+                ],
                 "type": "object",
-                "allOf": [
-                    {
-                        "$ref": "#/components/schemas/MessageTopLevelComponent"
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "example": "TEXT",
+                        "enum": [
+                            "TEXT"
+                        ]
                     },
-                    {
-                        "type": "object",
-                        "properties": {
-                            "content": {
-                                "type": "string"
-                            }
-                        }
+                    "content": {
+                        "type": "string"
                     }
-                ]
+                }
             },
             "MessageLinkButton": {
+                "required": [
+                    "label",
+                    "type",
+                    "url"
+                ],
                 "type": "object",
-                "allOf": [
-                    {
-                        "$ref": "#/components/schemas/MessageSectionAccessory"
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "example": "LINK",
+                        "enum": [
+                            "LINK"
+                        ]
                     },
-                    {
-                        "type": "object",
-                        "properties": {
-                            "label": {
-                                "type": "string"
-                            },
-                            "url": {
-                                "type": "string"
-                            }
-                        }
+                    "label": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
                     }
-                ]
+                }
             },
             "MessageMediaGalleryComponent": {
+                "required": [
+                    "type"
+                ],
                 "type": "object",
-                "allOf": [
-                    {
-                        "$ref": "#/components/schemas/MessageTopLevelComponent"
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "example": "MEDIA_GALLERY",
+                        "enum": [
+                            "MEDIA_GALLERY"
+                        ]
                     },
-                    {
-                        "type": "object",
-                        "properties": {
-                            "items": {
-                                "type": "array",
-                                "items": {
-                                    "$ref": "#/components/schemas/MessageMediaGalleryItem"
-                                }
-                            }
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/MessageMediaGalleryItem"
                         }
                     }
-                ]
+                }
             },
             "MessageMediaGalleryItem": {
+                "required": [
+                    "url"
+                ],
                 "type": "object",
                 "properties": {
                     "url": {
@@ -5083,62 +5128,69 @@
                     }
                 }
             },
-            "MessageSectionAccessory": {
-                "type": "object"
-            },
             "MessageSectionComponent": {
+                "required": [
+                    "accessory",
+                    "type"
+                ],
                 "type": "object",
-                "allOf": [
-                    {
-                        "$ref": "#/components/schemas/MessageTopLevelComponent"
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "example": "SECTION",
+                        "enum": [
+                            "SECTION"
+                        ]
                     },
-                    {
-                        "type": "object",
-                        "properties": {
-                            "texts": {
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                }
-                            },
-                            "accessory": {
-                                "oneOf": [
-                                    {
-                                        "$ref": "#/components/schemas/MessageLinkButton"
-                                    },
-                                    {
-                                        "$ref": "#/components/schemas/MessageThumbnailAccessory"
-                                    }
-                                ]
-                            }
+                    "texts": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
                         }
+                    },
+                    "accessory": {
+                        "discriminator": {
+                            "propertyName": "type",
+                            "mapping": {
+                                "LINK": "#/components/schemas/MessageLinkButton",
+                                "THUMBNAIL": "#/components/schemas/MessageThumbnailAccessory"
+                            }
+                        },
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/MessageLinkButton"
+                            },
+                            {
+                                "$ref": "#/components/schemas/MessageThumbnailAccessory"
+                            }
+                        ]
                     }
-                ]
+                }
             },
             "MessageThumbnailAccessory": {
+                "required": [
+                    "type",
+                    "url"
+                ],
                 "type": "object",
-                "allOf": [
-                    {
-                        "$ref": "#/components/schemas/MessageSectionAccessory"
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "example": "THUMBNAIL",
+                        "enum": [
+                            "THUMBNAIL"
+                        ]
                     },
-                    {
-                        "type": "object",
-                        "properties": {
-                            "url": {
-                                "type": "string"
-                            },
-                            "description": {
-                                "type": "string"
-                            },
-                            "spoiler": {
-                                "type": "boolean"
-                            }
-                        }
+                    "url": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "spoiler": {
+                        "type": "boolean"
                     }
-                ]
-            },
-            "MessageTopLevelComponent": {
-                "type": "object"
+                }
             },
             "IntegrationEventView": {
                 "required": [
