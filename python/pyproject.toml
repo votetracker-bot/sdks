@@ -31,7 +31,7 @@ Changelog = "https://github.com/votetracker-bot/sdks/blob/master/python/CHANGELO
 [dependency-groups]
 dev = [
     "aiohttp>=3.14",
-    "datamodel-code-generator[ruff]==0.109.0",
+    "datamodel-code-generator[ruff]==0.111.0",
     "fastapi>=0.165",
     "flask>=3.1",
     "mypy>=2.4",
